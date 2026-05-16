@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Bokhamy — Data Engineer & AI Builder</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #11111a;
+      --bg3: #1a1a2e;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --text: #e8e8f0;
+      --muted: #8888a8;
+      --card: #13131f;
+      --border: #2a2a40;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 4rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* SECTIONS */
+    section { padding: 6rem 4rem; max-width: 1100px; margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 100%;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--accent2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      color: #fff;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(108,99,255,0.4); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* glow blob */
+    .blob {
+      position: fixed;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { background: var(--accent); top: -200px; right: -100px; }
+    .blob-2 { background: var(--accent2); bottom: -200px; left: -100px; }
+
+    /* SECTION TITLES */
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-card.featured { border-color: rgba(108,99,255,0.4); }
+    .project-card.featured::before { opacity: 1; }
+    .project-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .badge-featured { background: rgba(108,99,255,0.2); color: var(--accent); }
+    .badge-ai { background: rgba(0,212,170,0.15); color: var(--accent2); }
+    .project-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.7; }
+    .project-highlights { list-style: none; margin-bottom: 1.5rem; }
+    .project-highlights li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0.2rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .project-highlights li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--accent2);
+    }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tech-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--bg3);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .project-links { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .project-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid rgba(108,99,255,0.4);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .project-link:hover { background: var(--accent); color: #fff; }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 1.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.15rem;
+      top: 0.4rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.3);
+    }
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--accent2);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-role {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+    .timeline-company {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .timeline-bullets { list-style: none; }
+    .timeline-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0.2rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--accent);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .skill-group-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-pill {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--bg3);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* EDUCATION */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .edu-school { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .edu-degree { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .edu-year { font-size: 0.8rem; color: var(--accent2); }
+
+    /* LANGUAGES */
+    .lang-grid { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: -1rem; }
+    .lang-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 2rem;
+      text-align: center;
+    }
+    .lang-name { font-weight: 700; margin-bottom: 0.25rem; }
+    .lang-level { font-size: 0.8rem; color: var(--muted); }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .contact-link svg { width: 18px; height: 18px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 1.5rem; }
+      section { padding: 4rem 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">MB</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Available for opportunities</span>
+      <h1>
+        Mohamed<br />
+        <span class="gradient-text">Bokhamy</span>
+      </h1>
+      <p class="hero-sub">
+        Data Engineer & AI Builder. I build end-to-end data pipelines, real-time streaming platforms, and Claude-powered AI agents that turn raw data into decisions.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="mailto:mohamedbokhamy22@augustana.edu" class="btn btn-secondary">Get in Touch</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-number">447K+</div>
+          <div class="stat-label">Events processed in real-time platform</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$70B</div>
+          <div class="stat-label">Budget analyzed by AI agent</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">37K+</div>
+          <div class="stat-label">Kafka messages per second</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40+</div>
+          <div class="stat-label">E-commerce sites launched</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Built & Shipped</p>
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card featured">
+        <span class="project-badge badge-featured">Featured</span>
+        <div class="project-title">Real-Time Mobility Data Platform</div>
+        <p class="project-desc">
+          End-to-end data engineering platform modeled after Uber's production architecture. Ingests 447K+ synthetic events through Kafka, processes them with PySpark batch and streaming pipelines, stores with Delta Lake, orchestrates via Airflow, and exposes a Claude-powered natural language SQL assistant.
+        </p>
+        <ul class="project-highlights">
+          <li>37,000+ Kafka messages/sec across 4 event topics</li>
+          <li>Bronze → Silver → Gold lakehouse with ACID Delta Lake tables</li>
+          <li>5 concurrent Spark Structured Streaming queries with watermarking</li>
+          <li>Claude API (claude-opus-4-7) translates natural language → SparkSQL → charts</li>
+          <li>7-task Airflow DAG with full validation and Docker orchestration</li>
+          <li>Streamlit dashboard with 5 tabs: analytics, streaming, Delta Lake, AI assistant</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">Apache Kafka</span>
+          <span class="tech-tag">PySpark</span>
+          <span class="tech-tag">Spark Streaming</span>
+          <span class="tech-tag">Delta Lake</span>
+          <span class="tech-tag">Airflow</span>
+          <span class="tech-tag">Claude API</span>
+          <span class="tech-tag">Streamlit</span>
+          <span class="tech-tag">Docker</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/mohamedbokhamy22-a11y/mobility-platform" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="project-badge badge-ai">AI Agent</span>
+        <div class="project-title">NYC Budget Variance Analysis Agent</div>
+        <p class="project-desc">
+          Autonomous AI agent that ingests New York City's $70B municipal budget, identifies variance anomalies, and surfaces critical financial insights that would take analysts hours to find manually.
+        </p>
+        <ul class="project-highlights">
+          <li>Flagged $1.28B NYPD personnel budget overrun automatically</li>
+          <li>Detected overtime anomalies across city departments</li>
+          <li>Processes full $70B NYC budget dataset end-to-end</li>
+          <li>Plain-English narrative reporting on financial findings</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Claude API</span>
+          <span class="tech-tag">AI Agents</span>
+          <span class="tech-tag">Financial Analysis</span>
+          <span class="tech-tag">Data Engineering</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/mohamedbokhamy22-a11y" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Career</p>
+    <h2>Work Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">August 2019 – January 2023</div>
+        <div class="timeline-role">Technical Lead Director</div>
+        <div class="timeline-company">AZAGS Enterprises, Ltd — London</div>
+        <ul class="timeline-bullets">
+          <li>Designed 40+ e-commerce websites after strategic research and product analysis</li>
+          <li>Ran digital marketing campaigns across Facebook, TikTok, and Google Ads generating 80% more sales</li>
+          <li>Resolved 100+ client issues achieving a 15% boost in customer satisfaction</li>
+          <li>Analyzed CPM, CTR, and ROAS metrics yielding 17% growth in operational efficiency</li>
+          <li>Led team of 3 remote assistants scaling to $20K avg monthly revenue — 35% revenue increase</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">May 2022 – August 2022</div>
+        <div class="timeline-role">Digital Marketing Intern & Instructor</div>
+        <div class="timeline-company">ADDICTEST LLC — Rabat, Morocco</div>
+        <ul class="timeline-bullets">
+          <li>Optimized Facebook and Google Ads campaigns through data re-usage — 22% customer increase</li>
+          <li>Directed promotional videos viewed by 100,000+ students, boosting visibility by 19%</li>
+          <li>Taught 100+ students SAT Math and college counseling strategies, improving scores by 14%</li>
+          <li>Deployed IT infrastructure including anti-viruses and phone bots — 7% satisfaction gain</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">September 2021 – February 2022</div>
+        <div class="timeline-role">Financial Analyst</div>
+        <div class="timeline-company">trac-imex — Casablanca, Morocco</div>
+        <ul class="timeline-bullets">
+          <li>Analyzed large financial datasets to surface insights driving business decisions</li>
+          <li>Developed financial models for forecasting, budgeting, and investment analysis in Excel</li>
+          <li>Communicated findings to internal stakeholders across all organizational levels</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Community Impact</div>
+        <div class="timeline-role">Volunteer Educator</div>
+        <div class="timeline-company">ADDICTEST LLC — Casablanca, Morocco</div>
+        <ul class="timeline-bullets">
+          <li>Enhanced learning environments for 500+ students (electricity, A/C, teaching materials)</li>
+          <li>Organized educational games in math, science, and general knowledge in rural villages</li>
+          <li>Donated school furniture to students in need across underserved communities</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Toolkit</p>
+    <h2>Skills & Technologies</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title">Data Engineering</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Apache Kafka</span>
+          <span class="skill-pill">PySpark</span>
+          <span class="skill-pill">Spark Streaming</span>
+          <span class="skill-pill">Delta Lake</span>
+          <span class="skill-pill">Apache Airflow</span>
+          <span class="skill-pill">ETL Pipelines</span>
+          <span class="skill-pill">Docker</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">AI & Machine Learning</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Claude API</span>
+          <span class="skill-pill">AI Agents</span>
+          <span class="skill-pill">Prompt Engineering</span>
+          <span class="skill-pill">NL → SQL</span>
+          <span class="skill-pill">Anthropic SDK</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Analytics & BI</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">Microsoft SQL</span>
+          <span class="skill-pill">Microsoft Excel</span>
+          <span class="skill-pill">Streamlit</span>
+          <span class="skill-pill">Plotly</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Finance & Business</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Financial Analysis</span>
+          <span class="skill-pill">Financial Modeling</span>
+          <span class="skill-pill">M&A</span>
+          <span class="skill-pill">Risk Management</span>
+          <span class="skill-pill">Project Planning</span>
+          <span class="skill-pill">Business Intelligence</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Marketing & Growth</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Facebook Ads</span>
+          <span class="skill-pill">Google Ads</span>
+          <span class="skill-pill">TikTok Ads</span>
+          <span class="skill-pill">CPM / CTR / ROAS</span>
+          <span class="skill-pill">Digital Marketing</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">SparkSQL</span>
+          <span class="skill-pill">HTML/CSS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Academic Background</p>
+    <h2>Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-school">Augustana College</div>
+        <div class="edu-degree">B.A. Business Administration — Finance</div>
+        <div class="edu-year">Rock Island, IL · Dec 2025</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Augustana College</div>
+        <div class="edu-degree">B.A. Business Intelligence</div>
+        <div class="edu-year">Rock Island, IL · Dec 2025</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Augustana College</div>
+        <div class="edu-degree">B.A. Business Administration — Marketing</div>
+        <div class="edu-year">Rock Island, IL · Dec 2025</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <p class="section-label">Languages</p>
+      <div class="lang-grid" style="margin-top: 1rem;">
+        <div class="lang-card">
+          <div class="lang-name">Arabic</div>
+          <div class="lang-level">Native</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">French</div>
+          <div class="lang-level">Native</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">English</div>
+          <div class="lang-level">Fluent</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Let's Connect</p>
+    <h2>Get in Touch</h2>
+    <p style="color: var(--muted); max-width: 480px; margin: 0 auto 2rem;">
+      Open to data engineering, AI/ML, and analytics roles. Reach out and let's talk.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:mohamedbokhamy22@augustana.edu" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        mohamedbokhamy22@augustana.edu
+      </a>
+      <a href="https://linkedin.com/in/mohamedbokhamy" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/mohamedbokhamy
+      </a>
+      <a href="https://github.com/mohamedbokhamy22-a11y" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        github.com/mohamedbokhamy22-a11y
+      </a>
+      <a href="tel:3095061253" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (309) 506-1253
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Mohamed Bokhamy · Built with HTML, CSS & Claude</p>
+  </footer>
+
+</body>
+</html>
